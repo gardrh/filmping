@@ -20,6 +20,13 @@ def norm(s):
     s = s.replace("ø", "o").replace("æ", "ae").replace("å", "a")
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
 
+def norm_alt(s):
+    """Som norm(), men æ->a, ø->o, å->a (noen tjenester skriver 'Kjare' for 'Kjære')."""
+    s = s.lower().replace("æ", "a").replace("ø", "o").replace("å", "a")
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
 def read_links(path):
     ws = openpyxl.load_workbook(path).active
     head = {c.value.strip(): c.column for c in ws[1] if isinstance(c.value, str)}
@@ -87,8 +94,9 @@ def check(sess, item):
     titles = head_titles(raw)
     txt = html_mod.unescape(text_of(raw))
     r["innhold_hash"] = hashlib.sha1(norm(txt)[:20000].encode()).hexdigest()[:12]
-    want = norm(item["title"])
-    in_body, in_head = want in norm(txt), want in norm(titles)
+    want, want2 = norm(item["title"]), norm_alt(item["title"])
+    in_body = want in norm(txt) or want2 in norm_alt(txt)
+    in_head = want in norm(titles) or want2 in norm_alt(titles)
     r["tittel_funnet"] = in_body or in_head
     r["tittel_i"] = "tekst" if in_body else ("sidetittel" if in_head else "ingen")
     if urlparse(resp.url).path.rstrip("/") != urlparse(item["url"]).path.rstrip("/"):
