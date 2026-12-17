@@ -1,19 +1,20 @@
 tittel,kolonne,url,status,forrige_status,endret,detalj,sjekket
-Jomfru Trofast,Gratis / åpne tjenester,https://en.wikipedia.org/wiki/Jomfru_Trofast,OK,(ny),,,2026-12-17T19:19:47
-Skulle det dukke opp flere lik er det bare å ringe,Strømming (betalt),https://www.justwatch.com/no/movie/skulle-det-dukke-opp-flere-lik-er-det-bare-a-ringe,OK,(ny),,,2026-12-17T19:19:48
-Hurra for Andersens!,Strømming (betalt),https://www.justwatch.com/no/movie/congratulations-andersens,OK,(ny),,,2026-12-17T19:19:51
-Kjære Maren,Strømming (betalt),https://www.sfanytime.com/no/movie/kjare-maren-,TITTEL_MANGLER,(ny),,"siden svarer, men tittelen står ikke i teksten (kan være JavaScript-side eller fjernet)",2026-12-17T19:19:51
-Kalde spor,Strømming (betalt),https://www.sfanytime.com/no/movie/kalde-spor,OK,(ny),,,2026-12-17T19:19:55
-Hansen og Hansen,Strømming (betalt),https://www.followthecredits.com/media/movie/hansen-og-hansen,FEIL,(ny),,SSLError,2026-12-17T19:19:56
-To mistenkelige personer,Gratis / åpne tjenester,https://www.cineast.no/no/library/403/title/4911,TITTEL_MANGLER,(ny),,"siden svarer, men tittelen står ikke i teksten (kan være JavaScript-side eller fjernet)",2026-12-17T19:19:57
-Historien om en gut,Gratis / åpne tjenester,https://www.europeana.eu/item/08607/743489,IKKE_NADD,(ny),,HTTP 403 (blokkert/feil hos tjenesten),2026-12-17T19:19:58
-Ung flukt,Gratis / åpne tjenester,https://www.cineast.no/no/library/403/title/4913,TITTEL_MANGLER,(ny),,"siden svarer, men tittelen står ikke i teksten (kan være JavaScript-side eller fjernet)",2026-12-17T19:20:01
-Toya,Gratis / åpne tjenester,https://www.cineast.no/no/library/403/title/3741,TITTEL_MANGLER,(ny),,"siden svarer, men tittelen står ikke i teksten (kan være JavaScript-side eller fjernet)",2026-12-17T19:20:04
-Vi gifter oss,Gratis / åpne tjenester,https://www.cineast.no/no/library/403/title/4904,TITTEL_MANGLER,(ny),,"siden svarer, men tittelen står ikke i teksten (kan være JavaScript-side eller fjernet)",2026-12-17T19:20:07
-Tørres Snørtevold,Gratis / åpne tjenester,https://www.cineast.no/no/library/403/title/4912,TITTEL_MANGLER,(ny),,"siden svarer, men tittelen står ikke i teksten (kan være JavaScript-side eller fjernet)",2026-12-17T19:20:10
-To levende og en død,Gratis / åpne tjenester,https://www.cineast.no/no/library/403/title/4910,TITTEL_MANGLER,(ny),,"siden svarer, men tittelen står ikke i teksten (kan være JavaScript-side eller fjernet)",2026-12-17T19:20:13
-Quislings siste dager,Strømming (betalt),https://play.tv2.no/film/quislings-siste-dager-ga47m7vw,TITTEL_MANGLER,(ny),,"siden svarer, men tittelen står ikke i teksten (kan være JavaScript-side eller fjernet)",2026-12-17T19:20:13
-Team Havnaa,Strømming (betalt),https://play.tv2.no/film/team-havnaa-g9f711rj,TITTEL_MANGLER,(ny),,"siden svarer, men tittelen står ikke i teksten (kan være JavaScript-side eller fjernet)",2026-12-17T19:20:17
-Nr. 24,Strømming (betalt),https://qr.netflix.com/no/title/81664509,OK,(ny),,,2026-12-17T19:20:17
-Spermageddon,Strømming (betalt),https://www.hbomax.com/no/no/movie/f1d08952-9abf-4646-98ab-03fb16a9ff4f,OK,(ny),,,2026-12-17T19:20:18
-Victoria må dø,Strømming (betalt),https://www.netflix.com/no/title/81934027,OK,(ny),,,2026-12-17T19:20:19
+Jomfru Trofast,Gratis / åpne tjenester,https://en.wikipedia.org/wiki/Jomfru_Trofast,OK,OK,,,2026-12-17T19:27:28
+Skulle det dukke opp flere lik er det bare å ringe,Strømming (betalt),https://www.justwatch.com/no/movie/skulle-det-dukke-opp-flere-lik-er-det-bare-a-ringe,OK,OK,,,2026-12-17T19:27:29
+Hurra for Andersens!,Strømming (betalt),https://www.justwatch.com/no/movie/congratulations-andersens,OK,OK,,,2026-12-17T19:27:32
+Kjære Maren,Strømming (betalt),https://www.sfanytime.com/no/movie/kjare-maren-,TITTEL_MANGLER,TITTEL_MANGLER,,"siden finnes (verten gir 404 for ukjente sider), men tittelen står ikke i teksten eller sidetittelen",2026-12-17T19:27:32
+Kalde spor,Strømming (betalt),https://www.sfanytime.com/no/movie/kalde-spor,OK,OK,,,2026-12-17T19:27:39
+Hansen og Hansen,Strømming (betalt),https://www.followthecredits.com/media/movie/hansen-og-hansen,IKKE_NADD,FEIL,JA,"SSLError (nettverk/sertifikat, ikke et tegn på at filmen er borte)",2026-12-17T19:27:40
+To mistenkelige personer,Gratis / åpne tjenester,https://www.cineast.no/no/library/403/title/4911,USIKKER,TITTEL_MANGLER,JA,samme innhold som en adresse som ikke finnes: feilside eller JavaScript-skall. Sjekk for hånd,2026-12-17T19:27:41
+Historien om en gut,Gratis / åpne tjenester,https://www.europeana.eu/item/08607/743489,IKKE_NADD,IKKE_NADD,,HTTP 403 (blokkert/feil hos tjenesten),2026-12-17T19:27:44
+Ung flukt,Gratis / åpne tjenester,https://www.cineast.no/no/library/403/title/4913,USIKKER,TITTEL_MANGLER,JA,samme innhold som en adresse som ikke finnes: feilside eller JavaScript-skall. Sjekk for hånd,2026-12-17T19:27:47
+Toya,Gratis / åpne tjenester,https://www.cineast.no/no/library/403/title/3741,USIKKER,TITTEL_MANGLER,JA,samme innhold som en adresse som ikke finnes: feilside eller JavaScript-skall. Sjekk for hånd,2026-12-17T19:27:50
+Vi gifter oss,Gratis / åpne tjenester,https://www.cineast.no/no/library/403/title/4904,USIKKER,TITTEL_MANGLER,JA,samme innhold som en adresse som ikke finnes: feilside eller JavaScript-skall. Sjekk for hånd,2026-12-17T19:27:54
+Tørres Snørtevold,Gratis / åpne tjenester,https://www.cineast.no/no/library/403/title/4912,USIKKER,TITTEL_MANGLER,JA,samme innhold som en adresse som ikke finnes: feilside eller JavaScript-skall. Sjekk for hånd,2026-12-17T19:27:57
+To levende og en død,Gratis / åpne tjenester,https://www.cineast.no/no/library/403/title/4910,USIKKER,TITTEL_MANGLER,JA,samme innhold som en adresse som ikke finnes: feilside eller JavaScript-skall. Sjekk for hånd,2026-12-17T19:28:00
+Quislings siste dager,Strømming (betalt),https://play.tv2.no/film/quislings-siste-dager-ga47m7vw,TITTEL_MANGLER,TITTEL_MANGLER,,"siden svarer, men tittelen står ikke i teksten eller sidetittelen",2026-12-17T19:28:00
+Team Havnaa,Strømming (betalt),https://play.tv2.no/film/team-havnaa-g9f711rj,TITTEL_MANGLER,TITTEL_MANGLER,,"siden svarer, men tittelen står ikke i teksten eller sidetittelen",2026-12-17T19:28:06
+Nr. 24,Strømming (betalt),https://qr.netflix.com/no/title/81664509,OK,OK,,,2026-12-17T19:28:07
+Spermageddon,Strømming (betalt),https://www.hbomax.com/no/no/movie/f1d08952-9abf-4646-98ab-03fb16a9ff4f,OK,OK,,,2026-12-17T19:28:08
+Victoria må dø,Strømming (betalt),https://www.netflix.com/no/title/81934027,OK,OK,,,2026-12-17T19:28:08
+Falsk testfilm,Strømming (betalt),https://www.netflix.com/no/title/81934023,BRUTT,(ny),,HTTP 404,2026-12-17T19:28:12
