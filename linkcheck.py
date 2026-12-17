@@ -4,7 +4,7 @@ Leser lenker fra kolonnene 'Strømming (betalt)' og 'Gratis / åpne tjenester'
 (hyperlenke eller URL som celletekst), sjekker hver lenke og sammenligner med forrige kjøring.
 Bruk: python3 linkcheck.py testsettfilm.xlsx [--state state.json] [--out rapport]
 """
-import argparse, csv, datetime as dt, hashlib, json, re, sys, time, unicodedata
+import argparse, csv, html as html_mod, datetime as dt, hashlib, json, re, sys, time, unicodedata
 from urllib.parse import urlparse
 import openpyxl, requests
 
@@ -44,10 +44,37 @@ def text_of(html):
     html = re.sub(r"(?is)<(script|style|noscript).*?</\1>", " ", html)
     return re.sub(r"\s+", " ", re.sub(r"(?s)<[^>]+>", " ", html))
 
+def head_titles(raw):
+    """<title>, og:title og twitter:title fra rå HTML (finnes ofte selv på JavaScript-sider)."""
+    out = re.findall(r"(?is)<title[^>]*>(.*?)</title>", raw)
+    for m in re.finditer(r"(?is)<meta[^>]+>", raw):
+        tag = m.group(0)
+        if re.search(r'(?i)(property|name)=["\'](og:title|twitter:title)["\']', tag):
+            c = re.search(r'(?is)content=["\'](.*?)["\']', tag)
+            if c: out.append(c.group(1))
+    return " ".join(html_mod.unescape(x) for x in out)
+
+PROBES = {}
+def probe(sess, url):
+    """Én gang per vert: hva svarer verten på en adresse som ikke finnes?"""
+    p = urlparse(url); host = p.netloc
+    if host not in PROBES:
+        pu = f"{p.scheme}://{host}/__finnes-ikke-{hashlib.sha1(host.encode()).hexdigest()[:8]}"
+        try:
+            resp = sess.get(pu, timeout=TIMEOUT, allow_redirects=True)
+            h = hashlib.sha1(norm(text_of(resp.text))[:20000].encode()).hexdigest()[:12]
+            PROBES[host] = {"http": resp.status_code, "hash": h}
+        except requests.RequestException:
+            PROBES[host] = None
+        time.sleep(DELAY)
+    return PROBES[host]
+
 def check(sess, item):
     r = {"checked": dt.datetime.now().isoformat(timespec="seconds")}
     try:
         resp = sess.get(item["url"], timeout=TIMEOUT, allow_redirects=True)
+    except (requests.exceptions.SSLError, requests.exceptions.ConnectionError, requests.exceptions.Timeout) as e:
+        return {**r, "status": "IKKE_NADD", "detalj": f"{type(e).__name__} (nettverk/sertifikat, ikke et tegn på at filmen er borte)"}
     except requests.RequestException as e:
         return {**r, "status": "FEIL", "detalj": type(e).__name__}
     code = resp.status_code
@@ -56,15 +83,24 @@ def check(sess, item):
         return {**r, "status": "BRUTT", "detalj": f"HTTP {code}"}
     if code in (401, 403, 429) or code >= 500:
         return {**r, "status": "IKKE_NADD", "detalj": f"HTTP {code} (blokkert/feil hos tjenesten)"}
-    txt = text_of(resp.text)
+    raw = resp.text
+    titles = head_titles(raw)
+    txt = html_mod.unescape(text_of(raw))
     r["innhold_hash"] = hashlib.sha1(norm(txt)[:20000].encode()).hexdigest()[:12]
-    r["tittel_funnet"] = norm(item["title"]) in norm(txt)
-    moved = urlparse(resp.url).path.rstrip("/") != urlparse(item["url"]).path.rstrip("/")
-    if moved:
+    want = norm(item["title"])
+    in_body, in_head = want in norm(txt), want in norm(titles)
+    r["tittel_funnet"] = in_body or in_head
+    r["tittel_i"] = "tekst" if in_body else ("sidetittel" if in_head else "ingen")
+    if urlparse(resp.url).path.rstrip("/") != urlparse(item["url"]).path.rstrip("/"):
         return {**r, "status": "FLYTTET", "detalj": f"omdirigert til {resp.url}"}
-    if not r["tittel_funnet"]:
-        return {**r, "status": "TITTEL_MANGLER", "detalj": "siden svarer, men tittelen står ikke i teksten (kan være JavaScript-side eller fjernet)"}
-    return {**r, "status": "OK", "detalj": ""}
+    if r["tittel_funnet"]:
+        return {**r, "status": "OK", "detalj": "" if in_body else "tittel funnet i sidetittel (ikke i brødtekst)"}
+    pr = probe(sess, item["url"])
+    if pr and pr["http"] == 200 and pr["hash"] == r["innhold_hash"]:
+        return {**r, "status": "USIKKER", "detalj": "samme innhold som en adresse som ikke finnes: feilside eller JavaScript-skall. Sjekk for hånd"}
+    if pr and pr["http"] in (404, 410):
+        return {**r, "status": "TITTEL_MANGLER", "detalj": "siden finnes (verten gir 404 for ukjente sider), men tittelen står ikke i teksten eller sidetittelen"}
+    return {**r, "status": "TITTEL_MANGLER", "detalj": "siden svarer, men tittelen står ikke i teksten eller sidetittelen"}
 
 def main():
     ap = argparse.ArgumentParser()
@@ -92,15 +128,16 @@ def main():
     json.dump(new, open(a.state, "w"), ensure_ascii=False, indent=1)
     with open(a.out + ".csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
-    prob = [r for r in rows if r["status"] != "OK"]
+    prob = [r for r in rows if r["status"] not in ("OK", "IKKE_NADD")]
+    ikke = [r for r in rows if r["status"] == "IKKE_NADD"]
     chg = [r for r in rows if r["endret"]]
     with open(a.out + ".md", "w", encoding="utf-8") as f:
-        f.write(f"# Lenkerapport {dt.date.today()}\n\n{len(rows)} lenker sjekket, {len(prob)} med avvik, {len(chg)} endret siden forrige kjøring.\n\n")
-        for title, rs in (("Endret siden sist", chg), ("Avvik", prob)):
+        f.write(f"# Lenkerapport {dt.date.today()}\n\n{len(rows)} lenker sjekket, {len(prob)} med avvik, {len(ikke)} ikke nådd, {len(chg)} endret siden forrige kjøring.\n\n")
+        for title, rs in (("Endret siden sist", chg), ("Avvik (sjekk for hånd)", prob), ("Ikke nådd (blokkert eller nettverksfeil, ikke bevis på at filmen er borte)", ikke)):
             f.write(f"## {title}\n\n")
             for r in rs: f.write(f"- **{r['tittel']}**: {r['status']} (før: {r['forrige_status']}) {r['detalj']} <{r['url']}>\n")
             f.write("\n")
-    print(f"\n{len(rows)} lenker, {len(prob)} avvik, {len(chg)} endret. Rapport: {a.out}.md / .csv")
+    print(f"\n{len(rows)} lenker, {len(prob)} avvik, {len(ikke)} ikke nådd, {len(chg)} endret. Rapport: {a.out}.md / .csv")
 
 if __name__ == "__main__":
     main()
