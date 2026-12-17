@@ -1,0 +1,158 @@
+{
+ "Jomfru Trofast | https://en.wikipedia.org/wiki/Jomfru_Trofast": {
+  "checked": "2026-12-17T19:19:47",
+  "http": 200,
+  "final_url": "https://en.wikipedia.org/wiki/Jomfru_Trofast",
+  "innhold_hash": "0138c57231a5",
+  "tittel_funnet": true,
+  "status": "OK",
+  "detalj": ""
+ },
+ "Skulle det dukke opp flere lik er det bare å ringe | https://www.justwatch.com/no/movie/skulle-det-dukke-opp-flere-lik-er-det-bare-a-ringe": {
+  "checked": "2026-12-17T19:19:48",
+  "http": 200,
+  "final_url": "https://www.justwatch.com/no/movie/skulle-det-dukke-opp-flere-lik-er-det-bare-a-ringe",
+  "innhold_hash": "e260d60ca096",
+  "tittel_funnet": true,
+  "status": "OK",
+  "detalj": ""
+ },
+ "Hurra for Andersens! | https://www.justwatch.com/no/movie/congratulations-andersens": {
+  "checked": "2026-12-17T19:19:51",
+  "http": 200,
+  "final_url": "https://www.justwatch.com/no/movie/congratulations-andersens",
+  "innhold_hash": "331e4a1031f7",
+  "tittel_funnet": true,
+  "status": "OK",
+  "detalj": ""
+ },
+ "Kjære Maren | https://www.sfanytime.com/no/movie/kjare-maren-": {
+  "checked": "2026-12-17T19:19:51",
+  "http": 200,
+  "final_url": "https://www.sfanytime.com/no/movie/kjare-maren-",
+  "innhold_hash": "6bb57b61f255",
+  "tittel_funnet": false,
+  "status": "TITTEL_MANGLER",
+  "detalj": "siden svarer, men tittelen står ikke i teksten (kan være JavaScript-side eller fjernet)"
+ },
+ "Kalde spor | https://www.sfanytime.com/no/movie/kalde-spor": {
+  "checked": "2026-12-17T19:19:55",
+  "http": 200,
+  "final_url": "https://www.sfanytime.com/no/movie/kalde-spor",
+  "innhold_hash": "95d7c66a0782",
+  "tittel_funnet": true,
+  "status": "OK",
+  "detalj": ""
+ },
+ "Hansen og Hansen | https://www.followthecredits.com/media/movie/hansen-og-hansen": {
+  "checked": "2026-12-17T19:19:56",
+  "status": "FEIL",
+  "detalj": "SSLError"
+ },
+ "To mistenkelige personer | https://www.cineast.no/no/library/403/title/4911": {
+  "checked": "2026-12-17T19:19:57",
+  "http": 200,
+  "final_url": "https://www.cineast.no/no/library/403/title/4911",
+  "innhold_hash": "74c449c16588",
+  "tittel_funnet": false,
+  "status": "TITTEL_MANGLER",
+  "detalj": "siden svarer, men tittelen står ikke i teksten (kan være JavaScript-side eller fjernet)"
+ },
+ "Historien om en gut | https://www.europeana.eu/item/08607/743489": {
+  "checked": "2026-12-17T19:19:58",
+  "http": 403,
+  "final_url": "https://www.europeana.eu/item/08607/743489",
+  "status": "IKKE_NADD",
+  "detalj": "HTTP 403 (blokkert/feil hos tjenesten)"
+ },
+ "Ung flukt | https://www.cineast.no/no/library/403/title/4913": {
+  "checked": "2026-12-17T19:20:01",
+  "http": 200,
+  "final_url": "https://www.cineast.no/no/library/403/title/4913",
+  "innhold_hash": "74c449c16588",
+  "tittel_funnet": false,
+  "status": "TITTEL_MANGLER",
+  "detalj": "siden svarer, men tittelen står ikke i teksten (kan være JavaScript-side eller fjernet)"
+ },
+ "Toya | https://www.cineast.no/no/library/403/title/3741": {
+  "checked": "2026-12-17T19:20:04",
+  "http": 200,
+  "final_url": "https://www.cineast.no/no/library/403/title/3741",
+  "innhold_hash": "74c449c16588",
+  "tittel_funnet": false,
+  "status": "TITTEL_MANGLER",
+  "detalj": "siden svarer, men tittelen står ikke i teksten (kan være JavaScript-side eller fjernet)"
+ },
+ "Vi gifter oss | https://www.cineast.no/no/library/403/title/4904": {
+  "checked": "2026-12-17T19:20:07",
+  "http": 200,
+  "final_url": "https://www.cineast.no/no/library/403/title/4904",
+  "innhold_hash": "74c449c16588",
+  "tittel_funnet": false,
+  "status": "TITTEL_MANGLER",
+  "detalj": "siden svarer, men tittelen står ikke i teksten (kan være JavaScript-side eller fjernet)"
+ },
+ "Tørres Snørtevold | https://www.cineast.no/no/library/403/title/4912": {
+  "checked": "2026-12-17T19:20:10",
+  "http": 200,
+  "final_url": "https://www.cineast.no/no/library/403/title/4912",
+  "innhold_hash": "74c449c16588",
+  "tittel_funnet": false,
+  "status": "TITTEL_MANGLER",
+  "detalj": "siden svarer, men tittelen står ikke i teksten (kan være JavaScript-side eller fjernet)"
+ },
+ "To levende og en død | https://www.cineast.no/no/library/403/title/4910": {
+  "checked": "2026-12-17T19:20:13",
+  "http": 200,
+  "final_url": "https://www.cineast.no/no/library/403/title/4910",
+  "innhold_hash": "74c449c16588",
+  "tittel_funnet": false,
+  "status": "TITTEL_MANGLER",
+  "detalj": "siden svarer, men tittelen står ikke i teksten (kan være JavaScript-side eller fjernet)"
+ },
+ "Quislings siste dager | https://play.tv2.no/film/quislings-siste-dager-ga47m7vw": {
+  "checked": "2026-12-17T19:20:13",
+  "http": 200,
+  "final_url": "https://play.tv2.no/film/quislings-siste-dager-ga47m7vw",
+  "innhold_hash": "c5369a751899",
+  "tittel_funnet": false,
+  "status": "TITTEL_MANGLER",
+  "detalj": "siden svarer, men tittelen står ikke i teksten (kan være JavaScript-side eller fjernet)"
+ },
+ "Team Havnaa | https://play.tv2.no/film/team-havnaa-g9f711rj": {
+  "checked": "2026-12-17T19:20:17",
+  "http": 200,
+  "final_url": "https://play.tv2.no/film/team-havnaa-g9f711rj",
+  "innhold_hash": "c5369a751899",
+  "tittel_funnet": false,
+  "status": "TITTEL_MANGLER",
+  "detalj": "siden svarer, men tittelen står ikke i teksten (kan være JavaScript-side eller fjernet)"
+ },
+ "Nr. 24 | https://qr.netflix.com/no/title/81664509": {
+  "checked": "2026-12-17T19:20:17",
+  "http": 200,
+  "final_url": "https://qr.netflix.com/no/title/81664509",
+  "innhold_hash": "0d412d11d639",
+  "tittel_funnet": true,
+  "status": "OK",
+  "detalj": ""
+ },
+ "Spermageddon | https://www.hbomax.com/no/no/movie/f1d08952-9abf-4646-98ab-03fb16a9ff4f": {
+  "checked": "2026-12-17T19:20:18",
+  "http": 200,
+  "final_url": "https://www.hbomax.com/no/no/movie/f1d08952-9abf-4646-98ab-03fb16a9ff4f",
+  "innhold_hash": "b08184d5566e",
+  "tittel_funnet": true,
+  "status": "OK",
+  "detalj": ""
+ },
+ "Victoria må dø | https://www.netflix.com/no/title/81934027": {
+  "checked": "2026-12-17T19:20:19",
+  "http": 200,
+  "final_url": "https://www.netflix.com/no/title/81934027",
+  "innhold_hash": "93e7e563312a",
+  "tittel_funnet": true,
+  "status": "OK",
+  "detalj": ""
+ }
+}
